@@ -1,0 +1,36 @@
+// Testes automatizados da API (rode com o backend parado): npm test
+process.env.DB_PATH=require("path").join(require("os").tmpdir(),"booktrack-test.db"); require("fs").rmSync(process.env.DB_PATH,{force:true});
+const app=require("./server.js"); const srv=app.listen(3999,"127.0.0.1",async()=>{
+ const B="http://127.0.0.1:3999/api"; let fails=0;
+ const call=async(m,p,b)=>{const r=await fetch(B+p,{method:m,headers:{"Content-Type":"application/json"},body:b===undefined?undefined:(typeof b==="string"?b:JSON.stringify(b))});return {s:r.status,j:await r.json().catch(()=>null)};};
+ const ok=(n,c)=>{console.log((c?"PASS ":"FAIL ")+n); if(!c)fails++;};
+ ok("health",(await call("GET","/health")).s===200);
+ let r=await call("POST","/books",{title:"Dom Casmurro",author:"Machado",total_pages:100}); ok("POST book 201",r.s===201); const id=r.j.id;
+ ok("POST book invalido 400",(await call("POST","/books",{title:"",author:"x"})).s===400);
+ ok("POST status invalido 400",(await call("POST","/books",{title:"a",author:"b",status:"X"})).s===400);
+ ok("JSON invalido 400",(await call("POST","/books","{bad")).s===400);
+ ok("id invalido 400",(await call("GET","/books/abc")).s===400);
+ ok("404 livro",(await call("GET","/books/999")).s===404);
+ ok("rota inexistente 404",(await call("GET","/xyz")).s===404);
+ r=await call("GET","/books?q=casm"); ok("busca q",r.j.length===1);
+ r=await call("GET","/books?q=%25"); ok("busca com % escapada",r.j.length===0);
+ ok("filtro status",(await call("GET","/books?status=Lendo")).j.length===0);
+ r=await call("PUT","/books/"+id,{notes:"ok"}); ok("PUT book",r.s===200&&r.j.notes==="ok");
+ ok("PUT pagina>total 400",(await call("PUT","/books/"+id,{current_page:500})).s===400);
+ r=await call("POST","/sessions",{book_id:id,pages_read:30,minutes:20,session_date:"2026-12-02"}); ok("POST sessao 201",r.s===201); const sid=r.j.id;
+ r=await call("GET","/books/"+id); ok("progresso 30 + Lendo",r.j.current_page===30&&r.j.status==="Lendo");
+ ok("data invalida 400",(await call("POST","/sessions",{book_id:id,pages_read:1,session_date:"2026-13-45"})).s===400);
+ ok("livro inexistente 404",(await call("POST","/sessions",{book_id:999,pages_read:1,session_date:"2026-12-02"})).s===404);
+ await call("PUT","/sessions/"+sid,{pages_read:100}); r=await call("GET","/books/"+id); ok("PUT sessao -> Concluído",r.j.current_page===100&&r.j.status==="Concluído");
+ await call("DELETE","/sessions/"+sid); r=await call("GET","/books/"+id); ok("DELETE sessao reverte",r.j.current_page===0&&r.j.status==="Quero ler");
+ r=await call("POST","/books",{title:"Sem paginas",author:"A"}); const id2=r.j.id;
+ await call("POST","/sessions",{book_id:id2,pages_read:15,session_date:"2026-12-02"}); r=await call("GET","/books/"+id2); ok("bug total_pages=0 corrigido",r.j.current_page===15);
+ r=await call("POST","/goals",{title:"12 livros",target_books:12}); ok("POST meta",r.s===201); const gid=r.j.id;
+ ok("meta invalida 400",(await call("POST","/goals",{title:"x",target_books:0})).s===400);
+ r=await call("PUT","/goals/"+gid,{completed_books:3}); ok("PUT meta",r.j.completed_books===3);
+ ok("DELETE meta",(await call("DELETE","/goals/"+gid)).s===200 && (await call("GET","/goals/"+gid)).s===404);
+ await call("POST","/sessions",{book_id:id2,pages_read:5,session_date:"2026-12-02"});
+ await call("DELETE","/books/"+id2); ok("cascade sessoes",(await call("GET","/sessions?book_id="+id2)).j.length===0);
+ ok("DELETE book",(await call("DELETE","/books/"+id)).s===200);
+ console.log(fails?`\n${fails} FALHA(S)`:"\nTODOS OS TESTES PASSARAM"); srv.close(); process.exit(fails?1:0);
+});
