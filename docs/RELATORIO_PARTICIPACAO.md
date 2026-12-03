@@ -7,11 +7,11 @@
 
 | Integrante | Matrícula | Área | Atividades realizadas |
 |---|---|---|---|
-| Alice | | Interface e componentes | Criação dos componentes reutilizáveis em React Native (botões, campos, cartão de livro, barra de progresso, telas de carregamento e de erro) e definição do visual do app. |
-| Matheus | | Telas e navegação | Construção das 9 telas e da navegação com React Navigation (Stack e Bottom Tabs), incluindo a passagem de parâmetros entre telas. |
-| João Pedro | | Formulários e API externa | Desenvolvimento dos formulários de livro, sessão de leitura e meta, com validação de campos, e integração com a API Open Library na aba Descobrir. |
-| Ricardo | | Integração, testes, documentação e vídeo | Integração entre app, backend e banco, testes do sistema, elaboração do README, da documentação da API e dos diagramas, e gravação do vídeo de apresentação. |
-| Victor | | Backend e banco de dados | Desenvolvimento da API REST em Node.js + Express (GET, POST, PUT, DELETE), validações, códigos de status HTTP e modelagem do banco SQLite (books, reading_sessions e goals). |
+| Alice | 01890697 | Interface e componentes | Criação dos componentes reutilizáveis em React Native (botões, campos, cartão de livro, barra de progresso, telas de carregamento e de erro) e definição do visual do app. |
+| Matheus | 01799758 | Telas e navegação | Construção das 9 telas e da navegação com React Navigation (Stack e Bottom Tabs), incluindo a passagem de parâmetros entre telas. |
+| João Pedro | 01844043 | Formulários e API externa | Desenvolvimento dos formulários de livro, sessão de leitura e meta, com validação de campos, e integração com a API Open Library na aba Descobrir. |
+| Ricardo | 01850180 | Integração, testes, documentação e vídeo | Integração entre app, backend e banco, testes do sistema, elaboração do README, da documentação da API e dos diagramas, e gravação do vídeo de apresentação. |
+| Victor | 01818225 | Backend e banco de dados | Desenvolvimento da API REST em Node.js + Express (GET, POST, PUT, DELETE), validações, códigos de status HTTP e modelagem do banco SQLite (books, reading_sessions e goals). |
 
 ## Arquivos de cada área
 
