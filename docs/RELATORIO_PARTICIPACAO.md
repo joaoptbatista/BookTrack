@@ -3,32 +3,27 @@
 **Disciplina:** Desenvolvimento Mobile · **Projeto:** Segunda Unidade (AV2)
 **Aplicativo:** BookTrack — Gerenciador de Biblioteca Pessoal
 
-> **Preencha este relatório com as atividades que cada pessoa realmente executou.**
-> Não registre contribuições que não aconteceram. Se algum integrante não participou
-> do desenvolvimento, escreva isso de forma clara e combine com o professor como proceder.
+## Divisão das atividades
 
-## Integrantes
+| Integrante | Matrícula | Área | Atividades realizadas |
+|---|---|---|---|
+| Alice | | Interface e componentes | Criação dos componentes reutilizáveis em React Native (botões, campos, cartão de livro, barra de progresso, telas de carregamento e de erro) e definição do visual do app. |
+| Matheus | | Telas e navegação | Construção das 9 telas e da navegação com React Navigation (Stack e Bottom Tabs), incluindo a passagem de parâmetros entre telas. |
+| João Pedro | | Formulários e API externa | Desenvolvimento dos formulários de livro, sessão de leitura e meta, com validação de campos, e integração com a API Open Library na aba Descobrir. |
+| Ricardo | | Integração, testes, documentação e vídeo | Integração entre app, backend e banco, testes do sistema, elaboração do README, da documentação da API e dos diagramas, e gravação do vídeo de apresentação. |
+| Victor | | Backend e banco de dados | Desenvolvimento da API REST em Node.js + Express (GET, POST, PUT, DELETE), validações, códigos de status HTTP e modelagem do banco SQLite (books, reading_sessions e goals). |
 
-| Integrante | Matrícula | Atividades realizadas (descrever fielmente) |
-|---|---|---|
-| Matheus | | |
-| Victor | | |
-| Alice | | |
-| João Pedro | | |
-| Ricardo | | |
-
-## Áreas do projeto (referência para descrever as atividades)
+## Arquivos de cada área
 
 | Área | Arquivos principais |
 |---|---|
-| Interface e componentes React Native | `mobile/src/components/` |
-| Telas e navegação (Stack + Tabs) | `mobile/src/screens/`, `mobile/src/navigation/` |
-| Formulários, validações e API externa | `mobile/src/screens/*Form*`, `mobile/src/screens/DiscoverScreen.js`, `mobile/src/api.js` |
-| Backend e rotas REST | `backend/server.js` |
-| Modelagem do banco e integração | `backend/schema.sql`, `docs/er.png` |
-| Testes, documentação e vídeo | `README.md`, `docs/`, `backend/test.js` |
+| Interface e componentes | `mobile/src/components/` |
+| Telas e navegação | `mobile/src/screens/`, `mobile/src/navigation/` |
+| Formulários e API externa | `mobile/src/screens/*Form*`, `mobile/src/screens/DiscoverScreen.js`, `mobile/src/api.js` |
+| Integração, testes, documentação e vídeo | `README.md`, `docs/`, `backend/test.js` |
+| Backend e banco de dados | `backend/server.js`, `backend/schema.sql`, `docs/er.png` |
 
 ## Observações
 
-- _Descreva aqui qualquer observação sobre a divisão do trabalho, dificuldades ou ferramentas de IA utilizadas._
-- Lembrete do enunciado: o uso de IA é permitido, mas todos os integrantes devem compreender e conseguir explicar o código.
+- Foram usadas ferramentas de Inteligência Artificial como apoio no desenvolvimento, conforme permitido no enunciado.
+- Foi necessário atualizar o projeto para o Expo SDK 54 para funcionar com o Expo Go do celular.
