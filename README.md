@@ -149,8 +149,8 @@ Status HTTP usados: `200`, `201`, `400`, `404`, `500`.
 ## Arquitetura
 ![Arquitetura](docs/arquitetura.png)
 
-## Checklist do enunciado
-| Exigência do PDF | Onde está |
+## Checklist do projeto
+| Exigência do Projeto | Onde está |
 |---|---|
 | React Native, mínimo 6 telas | 9 telas em `mobile/src/screens/` |
 | Componentização | `mobile/src/components/` |
