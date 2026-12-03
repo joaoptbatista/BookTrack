@@ -165,9 +165,3 @@ Status HTTP usados: `200`, `201`, `400`, `404`, `500`.
 | Banco persistente, ≥ 3 entidades, CRUD | SQLite: `books`, `reading_sessions`, `goals` |
 | RF01–RF09 | Cadastro, consulta, edição, exclusão, pesquisa/filtro, API externa, navegação, persistência e tratamento de erros |
 | Entregáveis | Código, `schema.sql`, `docs/API.md`, este README, `docs/arquitetura.png`, vídeo (`docs/ROTEIRO_VIDEO.md`) e relatório (`docs/RELATORIO_PARTICIPACAO.md`) |
-
-## Antes de entregar
-1. Preencha `docs/RELATORIO_PARTICIPACAO.md` com a participação real de cada integrante.
-2. Rode backend + app e teste cada item do roteiro `docs/ROTEIRO_VIDEO.md`.
-3. Grave o vídeo de demonstração.
-4. Todos devem saber explicar o código (exigência do enunciado).
